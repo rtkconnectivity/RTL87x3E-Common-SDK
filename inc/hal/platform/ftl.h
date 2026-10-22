@@ -83,7 +83,7 @@ int ftl_init(const T_STORAGE_PARTITION_INFO *info);
     * @return   Refer to errno.h.
     * @note     Up to 6 modules can be applied.
     */
-int32_t ftl_init_module(char *module_name, uint16_t malloc_size, uint8_t block_len);
+int ftl_init_module(char *module_name, uint16_t malloc_size, uint8_t block_len);
 
 /**
     * @brief    Set V1 FTL information for the FTL upgrade.

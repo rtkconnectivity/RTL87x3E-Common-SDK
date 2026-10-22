@@ -23,11 +23,11 @@ uint16_t eq_ext_ftl_max_offset = 0;
 
 #define EQ_EXT_FTL_BLOCK_LEN     68
 
-int32_t eq_ext_ftl_partition_init(const T_STORAGE_PARTITION_INFO *info);
-int32_t eq_ext_ftl_partition_write(const T_STORAGE_PARTITION_INFO *info, uint32_t offset,
-                                   uint32_t len, void *buf);
-int32_t eq_ext_ftl_partition_read(const T_STORAGE_PARTITION_INFO *info, uint32_t offset,
-                                  uint32_t len, void *buf);
+int eq_ext_ftl_partition_init(const T_STORAGE_PARTITION_INFO *info);
+int eq_ext_ftl_partition_write(const T_STORAGE_PARTITION_INFO *info, size_t offset,
+                                   size_t len, void *buf);
+int eq_ext_ftl_partition_read(const T_STORAGE_PARTITION_INFO *info, size_t offset,
+                                  size_t len, void *buf);
 
 void eq_ext_ftl_storage_init(void)
 {
@@ -36,8 +36,8 @@ void eq_ext_ftl_storage_init(void)
         {
             .name = EQ_EXT_FTL_PARTITION_NAME,
 #if FTL_POOL_ENABLE
-            .address = NULL,
-            .size = NULL,
+            .address = (uintptr_t) NULL,
+            .size = 0,
 #else
             .address = EQ_EXT_FTL_ADDR,
             .size = EQ_EXT_FTL_SIZE,
@@ -58,7 +58,7 @@ void eq_ext_ftl_storage_init(void)
     storage_partition_init(eq_partitions, sizeof(eq_partitions) / sizeof(eq_partitions[0]));
 }
 
-int32_t eq_ext_ftl_partition_init(const T_STORAGE_PARTITION_INFO *info)
+int eq_ext_ftl_partition_init(const T_STORAGE_PARTITION_INFO *info)
 {
 #if FTL_POOL_ENABLE
     return ftl_init_module(EQ_EXT_FTL_PARTITION_NAME, EQ_SIZE, EQ_EXT_FTL_BLOCK_LEN);
@@ -69,8 +69,8 @@ int32_t eq_ext_ftl_partition_init(const T_STORAGE_PARTITION_INFO *info)
 #endif
 }
 
-int32_t eq_ext_ftl_partition_write(const T_STORAGE_PARTITION_INFO *info, uint32_t offset,
-                                   uint32_t len, void *buf)
+int eq_ext_ftl_partition_write(const T_STORAGE_PARTITION_INFO *info, size_t offset,
+                                   size_t len, void *buf)
 {
     uint32_t offset_mod_block_len = 0;
     uint32_t new_offset = 0;
@@ -142,8 +142,8 @@ int32_t eq_ext_ftl_partition_write(const T_STORAGE_PARTITION_INFO *info, uint32_
     return ret;
 }
 
-int32_t eq_ext_ftl_partition_read(const T_STORAGE_PARTITION_INFO *info, uint32_t offset,
-                                  uint32_t len, void *buf)
+int eq_ext_ftl_partition_read(const T_STORAGE_PARTITION_INFO *info, size_t offset,
+                                  size_t len, void *buf)
 {
     uint32_t offset_mod_block_len = 0;
     uint32_t new_offset = 0;
