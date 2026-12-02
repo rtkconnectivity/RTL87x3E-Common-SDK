@@ -7,7 +7,7 @@
 message([STATUS] "[APP]bleBroadcaster cmake start build")
 set(CMAKE_EXECUTABLE_SUFFIX ".elf")
 enable_language(ASM)
-add_executable(bleBroadcaster " ")
+add_executable(bleBroadcaster )
 set(build_target_list ${build_target_list} "bleBroadcaster" CACHE INTERNAL "build target list")
 
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/bin/${bin_output_path})

@@ -6,7 +6,7 @@
 message([STATUS] "[APP]otaDemo cmake start build")
 set(CMAKE_EXECUTABLE_SUFFIX ".elf")
 enable_language(ASM)
-add_executable(otaDemo " ")
+add_executable(otaDemo )
 set(build_target_list ${build_target_list} "otaDemo" CACHE INTERNAL "build target list")
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/bin/${bin_output_path})
 file(GLOB OUT_FILES   ${CMAKE_CURRENT_SOURCE_DIR}/bin/${bin_output_path}/*MP*.bin)

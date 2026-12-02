@@ -7,7 +7,7 @@
 message([STATUS] "[APP]leaCAPInitiator cmake start build")
 set(CMAKE_EXECUTABLE_SUFFIX ".elf")
 enable_language(ASM)
-add_executable(leaCAPInitiator " ")
+add_executable(leaCAPInitiator )
 
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/bin/${bin_output_path})
 file(GLOB OUT_FILES   ${CMAKE_CURRENT_SOURCE_DIR}/bin/${bin_output_path}/*MP*.bin)

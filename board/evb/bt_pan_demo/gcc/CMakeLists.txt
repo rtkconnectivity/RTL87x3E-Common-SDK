@@ -7,7 +7,7 @@
 message([STATUS] "[APP]btPanDemo cmake start build")
 set(CMAKE_EXECUTABLE_SUFFIX ".elf")
 enable_language(ASM)
-add_executable(btPanDemo " ")
+add_executable(btPanDemo )
 
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/bin/${bin_output_path})
 file(GLOB OUT_FILES   ${CMAKE_CURRENT_SOURCE_DIR}/bin/${bin_output_path}/*MP*.bin)

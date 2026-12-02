@@ -10,7 +10,7 @@ enable_language(ASM)
 #add usb audio target
 if(CONFIG_REALTEK_USB_AUDIO_APP)
 
-    add_executable(usbAudio " ")
+    add_executable(usbAudio )
     set(build_target_list ${build_target_list} "usbAudio" CACHE INTERNAL "build target list")
 
     #sort out output path
@@ -186,7 +186,7 @@ endif()
 #add usb hid target
 if(CONFIG_REALTEK_USB_HID_APP)
 
-    add_executable(usbHID " ")
+    add_executable(usbHID )
     set(build_target_list ${build_target_list} "usbHID" CACHE INTERNAL "build target list")
 
     #sort out output path

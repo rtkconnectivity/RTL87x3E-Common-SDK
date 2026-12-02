@@ -7,7 +7,7 @@
 message([STATUS] "[APP]bleBT5Central cmake start build")
 set(CMAKE_EXECUTABLE_SUFFIX ".elf")
 enable_language(ASM)
-add_executable(bleBT5Central " ")
+add_executable(bleBT5Central )
 
 set(build_target_list ${build_target_list} "bleBT5Central" CACHE INTERNAL "build target list")
 

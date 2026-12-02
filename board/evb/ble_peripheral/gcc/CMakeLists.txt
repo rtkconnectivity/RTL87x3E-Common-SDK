@@ -7,7 +7,7 @@
 message([STATUS] "[APP]blePeripheral cmake start build")
 set(CMAKE_EXECUTABLE_SUFFIX ".elf")
 enable_language(ASM)
-add_executable(blePeripheral " ")
+add_executable(blePeripheral )
 set(build_target_list ${build_target_list} "blePeripheral" CACHE INTERNAL "build target list")
 
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/bin/${bin_output_path})
